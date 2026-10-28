@@ -1,5 +1,5 @@
 // 離線快取：開過一次之後，在日本沒網路也能看行程與憑證
-const CACHE = 'ngo27-v29';
+const CACHE = 'ngo27-v30';
 const FILES = ['./', './index.html', './manifest.json', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
