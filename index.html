@@ -313,7 +313,8 @@ details.spots{margin-top:6px;font-size:13px}details.spots summary{cursor:pointer
   <section class="view" id="shop">
     <div class="grid2">
       <div class="card"><h3>精品（JR 名古屋站 高島屋／JR Central Towers）</h3><ul class="check" id="brandList"></ul>
-        <p class="sub" style="margin-top:8px">帶護照辦免稅；單店同日滿 ¥5,000（未稅）可免稅。</p></div>
+        <p class="sub" style="margin-top:8px">帶護照辦免稅；單店同日滿 ¥5,000（未稅）可免稅。</p>
+        <p class="sub" style="margin-top:4px">🎬 離境前退稅：<a href="https://www.youtube.com/watch?v=Jh1YQ8oIk4g" target="_blank" rel="noopener">日本名古屋中部機場最速退稅攻略（YouTube）</a></p></div>
       <div class="card"><h3>伴手禮</h3><ul class="check" id="giftList"></ul></div>
     </div>
   </section>
@@ -383,7 +384,7 @@ const DAYS = [
       ['15:10','shop','名古屋站伴手禮店','JR 名古屋站中央大廳 Grand Kiosk／Gift Kiosk：\n・Komeda 珈琲店 小倉吐司奶油酥餅\n・名古屋法國 Petit\n・GODIVA 抹茶白巧克力夾心餅乾\n・Jagarico 手羽先口味（這裡沒有就到機場買）','グランドキヨスク名古屋'],
       ['15:45','move','回置物櫃拿行李','16:00 送機車在名古屋車站接，提早 15 分鐘回來拿行李',''],
       ['16:00','move','送機 名古屋站 → 中部機場','已預約送機（豪華 6 人座），車程約 56 分，免費等候 30 分鐘；司機資訊 01/12 14:00 前更新',''],
-      ['17:00','key','抵達機場，報到・托運','國際線建議起飛前 2 小時到',''],
+      ['17:00','key','抵達機場，報到・托運・辦退稅','國際線建議起飛前 2 小時到\n托運前先看退稅影片：🎬 日本名古屋中部機場最速退稅攻略 https://www.youtube.com/watch?v=Jh1YQ8oIk4g\n退稅要帶護照和購物收據，要退稅的商品先別打包進托運行李（詳細步驟以影片和機場現場說明為準）',''],
       ['17:30','shop','機場買伴手禮','買完再過安檢：\n・蝦仙貝之里 綜合蝦仙貝（機場店位置以官網為準）\n・Jagarico 手羽先口味：第 1 航廈 3F「おみやげ館」\n・名古屋站沒買到的，可到機場「銘品館」補買','えびせんべいの里 中部国際空港'],
       ['19:40','key','起飛 NGO → TPE','星宇航空 JX839，22:15 抵達台北',''],
     ]},
@@ -475,7 +476,7 @@ function renderDays(filter){
       <ol class="tl">${d.items.map(([t,tag,what,note,q]) => `
         <li><span class="t">${t}</span><div>
           <div class="what"><span class="tag ${tag}">${TAGTXT[tag]}</span>${esc(what)}${q ? `<a class="map" href="${gm(q)}" target="_blank" rel="noopener">📍地圖</a>` : ''}</div>
-          ${note ? `<div class="note">${esc(note)}</div>` : ''}
+          ${note ? `<div class="note">${esc(note).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.includes('youtube.com') ? '▶ 看影片' : '連結'}</a>`)}</div>` : ''}
           ${q === '高山 古い町並み' ? oldtownHTML() : ''}
         </div></li>`).join('')}
       </ol>
