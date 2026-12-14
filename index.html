@@ -97,6 +97,7 @@ nav.tabs button.active{color:var(--accent);font-weight:700}
 .dg{display:grid;gap:16px;margin-bottom:32px}.dg[hidden]{display:none}.dg>.alert{margin:0}.dg>h3{margin:4px 0 -6px}.dg>p.sub{margin:-8px 0 0}
 .date-h{display:flex;align-items:baseline;gap:10px;margin:0;font-size:18px;border-bottom:2px solid var(--accent);padding-bottom:6px}
 .date-h .n{background:var(--accent);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px}.date-h small{color:var(--muted);font-size:13px;font-weight:400}
+details.spots{margin-top:6px;font-size:13px}details.spots summary{cursor:pointer;color:var(--accent);font-weight:600}details.spots img{width:100%;border-radius:10px;margin:8px 0 2px;display:block}details.spots h4{margin:10px 0 2px;font-size:13px}details.spots ul{margin:0;padding-left:18px;font-weight:400;color:var(--text)}details.spots li{display:list-item;margin:2px 0;padding:0;border:0}details.spots small{color:var(--muted)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .chips button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
 .chips button.active{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -351,7 +352,7 @@ const DAYS = [
       ['09:03','move','特急飛驒號 ひだ 3 號 岐阜 → 高山','09:03 發 → 10:58 到，綠色車廂（指定席）；大行李箱放車廂行李區或座位後方','JR高山駅'],
       ['11:10','move','高山綠色飯店 寄放行李','高山站走路約 10 分；入住 15:00 後，先寄放行李；飯店離老街、濃飛巴士中心都走路約 10 分',''],
       ['11:30','eat','午餐：高山拉麵 麵屋しらかわ','醬油雞骨湯頭的高山中華そば；營業 11:00～13:30、週二公休（01/11 週一有開），常排隊建議開店就去','麺屋しらかわ 高山'],
-      ['12:30','see','高山老街（古い町並み・三町）','酒藏試飲、中橋、小吃；吃牛的那位可以試飛驒牛握壽司','高山 古い町並み'],
+      ['12:30','see','高山老街（古い町並み・三町）','酒藏試飲、中橋、小吃；吃牛的那位可以試飛驒牛握壽司（下面美食地圖有 🐄 標記）','高山 古い町並み'],
       ['14:45','key','高山濃飛巴士中心 兌換乘車券','持 KKday 憑證換實體乘車券；B（1 人）15:10 出發、A（2 人）15:40 出發','高山濃飛バスセンター'],
       ['16:20','see','白川鄉合掌村 自由散策・點燈','B 16:20 抵達（含展望台）／A 16:40 抵達；停留約 170～200 分鐘，先約好會合點',''],
       ['19:20','move','白川鄉巴士站 回程','A 預計 19:20 發／B 預計 19:45 發；以當天導遊公布為準',''],
@@ -412,6 +413,47 @@ const GIFTS = [
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TAGTXT = {eat:'吃',shop:'逛',move:'移動',see:'玩',key:'重要'};
 
+const OLDTOWN = {
+  img: '',
+  src: 'twoslowbyron.com（慢慢與Byron的旅行泡泡）',
+  groups: [
+    ['🐄 飛驒牛（不吃牛的人跳過）', [
+      ['六拾番','飛驒牛肉串','六拾番 高山 飛騨牛串'],
+      ['飛驒特牛壽司（森羅）','飛驒牛握壽司','飛騨牛握り 森羅 高山'],
+      ['坂口屋','飛驒牛壽司／料理','坂口屋 高山 飛騨牛にぎり'],
+      ['春秋','飛驒牛肉包','春秋 高山 飛騨牛'],
+      ['飛驒牛まん本舗','飛驒牛肉包','飛騨牛まん本舗 高山'],
+      ['Center4 Hamburgers','飛驒牛漢堡（老街東側，離主街幾步路）','センターフォーハンバーガーズ 高山'],
+    ]],
+    ['🍡 點心・甜點', [
+      ['飛驒小町','炸肉餅（可樂餅）','飛騨小町 高山 コロッケ'],
+      ['茶乃芽','抹茶甜點','茶乃芽 高山'],
+      ['橋本煎餅堂','現烤煎餅','橋本煎餅堂 高山'],
+      ['高山布丁亭','布丁','高山ぷりん亭'],
+      ['SNOOPY 茶屋','史努比主題甜點／周邊','スヌーピー茶屋 高山店'],
+      ['Miffy 櫻花麵包店','米飛兔造型麵包','みっふぃーさくらベーカリー 高山店'],
+    ]],
+    ['🍶 酒藏・味噌', [
+      ['舩坂酒造店','清酒試飲','舩坂酒造店 高山'],
+      ['原田酒造場','清酒試飲','原田酒造場 高山'],
+      ['大のや醸造','味噌','大のや醸造 高山'],
+    ]],
+    ['🛍️ 逛逛', [
+      ['咲くやこの花','和風工藝品','咲くやこの花 高山'],
+      ['高山陣屋','老街南端的古蹟（可當集合點）','高山陣屋'],
+    ]],
+  ],
+};
+function oldtownHTML(){
+  const n = OLDTOWN.groups.reduce((a, g) => a + g[1].length, 0);
+  return `<details class="spots"><summary>🍡 老街美食地圖（${n} 家，點開看）</summary>
+    <div class="note">路線：從北邊鍛冶橋一帶沿上三之町往南走，一路逛到高山陣屋。</div>
+    ${OLDTOWN.img ? `<img src="${OLDTOWN.img}" alt="飛驒高山老街美食地圖">` : ''}
+    <small>地圖來源：${esc(OLDTOWN.src)}</small>
+    ${OLDTOWN.groups.map(([h, list]) => `<h4>${esc(h)}</h4><ul>${list.map(([name, what, q]) =>
+      `<li>${esc(name)}<small>・${esc(what)}</small><a class="map" href="${gm(q)}" target="_blank" rel="noopener">📍</a></li>`).join('')}</ul>`).join('')}
+  </details>`;
+}
 function renderDays(filter){
   const box = document.getElementById('days');
   box.classList.toggle('single', !!filter);
@@ -423,6 +465,7 @@ function renderDays(filter){
         <li><span class="t">${t}</span><div>
           <div class="what"><span class="tag ${tag}">${TAGTXT[tag]}</span>${esc(what)}${q ? `<a class="map" href="${gm(q)}" target="_blank" rel="noopener">📍地圖</a>` : ''}</div>
           ${note ? `<div class="note">${esc(note)}</div>` : ''}
+          ${q === '高山 古い町並み' ? oldtownHTML() : ''}
         </div></li>`).join('')}
       </ol>
       <div class="stay">${esc(d.stay)}</div>
